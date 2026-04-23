@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICON COMPUTECH & CODE NEXUS - Computer Coaching Classes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f5f7fa;
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: #1e3c72;
+            font-weight: bold;
+        }
+
+        .logo-text {
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-menu li {
+            position: relative;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            transition: all 0.3s;
+            padding: 8px 0;
+            display: block;
+        }
+
+        .nav-menu a:hover {
+            color: #ffd700;
+            transform: translateY(-2px);
+        }
+
+        /* Dropdown */
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 250px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border-radius: 8px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .nav-menu li:hover .dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown a {
+            color: #333;
+            padding: 12px 20px;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dropdown a:hover {
+            background: #f0f4ff;
+            color: #1e3c72;
+            transform: none;
+        }
+
+        .dropdown i {
+            color: #2a5298;
+            width: 20px;
+        }
+
+        .search-btn {
+            background: #ffd700;
+            color: #1e3c72;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .search-btn:hover {
+            background: #ffed4e;
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255,215,0,0.4);
+        }
+
+        /* Address Section */
+        .address-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 60px 20px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .address-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.3;
+        }
+
+        .main-heading {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            position: relative;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .sub-heading {
+            font-size: 24px;
+            font-weight: 300;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .address-text {
+            font-size: 18px;
+            font-weight: 400;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .address-text i {
+            color: #ffd700;
+            font-size: 22px;
+        }
+
+        /* Slider Section */
+        .slider-section {
+            padding: 40px 20px;
+            background: #fff;
+        }
+
+        .slider-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .slider-wrapper {
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+
+        .slider-track {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 400px;
+            position: relative;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slide-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 40px;
+            color: white;
+        }
+
+        .slide-content h3 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.9);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            color: #1e3c72;
+            transition: all 0.3s;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slider-btn:hover {
+            background: #ffd700;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .slider-btn.prev { left: -25px; }
+        .slider-btn.next { right: -25px; }
+
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ddd;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .dot.active {
+            background: #2a5298;
+            width: 30px;
+            border-radius: 6px;
+        }
+
+        /* Courses Section */
+        .courses-section {
+            padding: 80px 20px;
+            background: #f5f7fa;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 42px;
+            color: #1e3c72;
+            margin-bottom: 60px;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #ffd700, #ff6b6b);
+            border-radius: 2px;
+        }
+
+        .courses-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.4s;
+            position: relative;
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .course-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            position: relative;
+        }
+
+        .course-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 50%;
+            background: linear-gradient(to top, rgba(0,0,0,0.4), transparent);
+        }
+
+        .course-content {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .course-title {
+            font-size: 22px;
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .read-more-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .read-more-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102,126,234,0.4);
+        }
+
+        /* Skills Section */
+        .skills-section {
+            position: relative;
+            padding: 100px 20px;
+            background: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover fixed;
+            text-align: center;
+            color: white;
+        }
+
+        .skills-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(30,60,114,0.85);
+        }
+
+        .skills-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .skills-heading {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .skills-text {
+            font-size: 20px;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        /* Enquiry Section */
+        .enquiry-section {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .enquiry-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .enquiry-image {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .enquiry-form-wrapper {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .enquiry-heading {
+            font-size: 32px;
+            color: #1e3c72;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .form-group label .required {
+            color: #e74c3c;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+        }
+
+        select.form-control {
+            cursor: pointer;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .radio-item input {
+            cursor: pointer;
+        }
+
+        .radio-item label {
+            margin: 0;
+            font-weight: 400;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(30,60,114,0.3);
+        }
+
+        .compulsory-note {
+            text-align: center;
+            color: #e74c3c;
+            font-size: 12px;
+            margin-top: 15px;
+            font-style: italic;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            color: white;
+            padding: 60px 20px 30px;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .footer-left {
+            text-align: left;
+        }
+
+        .placement-badge {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #1e3c72;
+            font-weight: 700;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(255,215,0,0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .placement-badge i {
+            font-size: 40px;
+            margin-bottom: 5px;
+        }
+
+        .placement-badge span {
+            font-size: 14px;
+            line-height: 1.2;
+        }
+
+        .footer-center {
+            text-align: center;
+        }
+
+        .footer-title {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #ffd700;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #ffd700;
+        }
+
+        .footer-right {
+            text-align: right;
+        }
+
+        .social-title {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #ffd700;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 18px;
+        }
+
+        .social-icon:hover {
+            background: #ffd700;
+            color: #1e3c72;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .courses-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .main-heading {
+                font-size: 28px;
+            }
+
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .enquiry-container {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-left, .footer-right {
+                text-align: center;
+            }
+
+            .social-icons {
+                justify-content: center;
+            }
+
+            .slider-btn.prev { left: 10px; }
+            .slider-btn.next { right: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="logo-img">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="logo-text">ICON COMPUTECH</div>
+            </div>
+
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#about"><i class="fas fa-info-circle"></i> About</a></li>
+                    <li>
+                        <a href="#courses"><i class="fas fa-book"></i> Courses <i class="fas fa-chevron-down" style="font-size: 10px;"></i></a>
+                        <div class="dropdown">
+                            <a href="#"><i class="fas fa-calculator"></i> ACCOUNTS</a>
+                            <a href="#"><i class="fas fa-file-invoice-dollar"></i> TAXATION / GST</a>
+                            <a href="#"><i class="fas fa-comments"></i> SPOKEN ENGLISH</a>
+                            <a href="#"><i class="fas fa-table"></i> MS EXCEL</a>
+                            <a href="#"><i class="fas fa-paint-brush"></i> WEB DESIGN</a>
+                            <a href="#"><i class="fas fa-code"></i> WEB DEVELOPMENT</a>
+                            <a href="#"><i class="fas fa-palette"></i> DIGITAL MARKETING</a>
+                        </div>
+                    </li>
+                    <li><a href="#contact"><i class="fas fa-phone"></i> Contact Us</a></li>
+                    <li><a href="#student"><i class="fas fa-user-graduate"></i> Student Panel</a></li>
+                </ul>
+            </nav>
+
+            <button class="search-btn">
+                <i class="fas fa-search"></i> Search Courses
+            </button>
+        </div>
+    </header>
+
+    <!-- Address Section -->
+    <section class="address-section">
+        <h1 class="main-heading">ICON COMPUTECH</h1>
+        <p class="sub-heading">Professional Computer Coaching Classes</p>
+        <div class="address-text">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Address: Near by Hanuman Mandir, Dholi Mandi, Chomu - 303702</span>
+        </div>
+    </section>
+
+    <!-- Image Slider -->
+    <section class="slider-section">
+        <div class="slider-container">
+            <div class="slider-wrapper">
+                <div class="slider-track" id="sliderTrack">
+                    <div class="slide">
+                        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Accounts Course">
+                        <div class="slide-content">
+                            <h3><i class="fas fa-calculator"></i> Professional Accounts Training</h3>
+                            <p>Master financial accounting with expert guidance</p>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="MS Excel">
+                        <div class="slide-content">
+                            <h3><i class="fas fa-table"></i> Advanced MS Excel</h3>
+                            <p>Learn formulas, macros, and data analysis</p>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Web Design">
+                        <div class="slide-content">
+                            <h3><i class="fas fa-paint-brush"></i> Creative Web Design</h3>
+                            <p>Design stunning websites with modern tools</p>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Web Development">
+                        <div class="slide-content">
+                            <h3><i class="fas fa-code"></i> Web Development</h3>
+                            <p>Build powerful web applications from scratch</p>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Taxation">
+                        <div class="slide-content">
+                            <h3><i class="fas fa-file-invoice-dollar"></i> Taxation & GST</h3>
+                            <p>Complete GST certification course</p>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Spoken English">
+                        <div class="slide-content">
+                            <h3><i class="fas fa-comments"></i> Spoken English</h3>
+                            <p>Fluent English communication skills</p>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Digital Marketing">
+                        <div class="slide-content">
+                            <h3><i class="fas fa-bullhorn"></i> Digital Marketing</h3>
+                            <p>SEO, SEM, and social media marketing</p>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Graphics">
+                        <div class="slide-content">
+                            <h3><i class="fas fa-palette"></i> Graphics Designing</h3>
+                            <p>Photoshop, Illustrator, and UI/UX design</p>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="App Development">
+                        <div class="slide-content">
+                            <h3><i class="fas fa-mobile-alt"></i> App Development</h3>
+                            <p>Android and iOS app creation</p>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="https://images.unsplash.com/photo-1504639725590-34d0984388bd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Computer Lab">
+                        <div class="slide-content">
+                            <h3><i class="fas fa-laptop"></i> Modern Computer Lab</h3>
+                            <p>State-of-the-art infrastructure</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="slider-btn prev" onclick="moveSlide(-1)"><i class="fas fa-chevron-left"></i></button>
+            <button class="slider-btn next" onclick="moveSlide(1)"><i class="fas fa-chevron-right"></i></button>
+            <div class="slider-dots" id="sliderDots"></div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="courses-section" id="courses">
+        <h2 class="section-title">Our Institute Courses</h2>
+        <div class="courses-grid">
+            <!-- Box 1: Accounts -->
+            <div class="course-card">
+                <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Accounts" class="course-image">
+                <div class="course-content">
+                    <h3 class="course-title"><i class="fas fa-calculator"></i> Accounts</h3>
+                    <a href="#" class="read-more-btn">Read More</a>
+                </div>
+            </div>
+
+            <!-- Box 2: Taxation/GST -->
+            <div class="course-card">
+                <img src="https://images.unsplash.com/photo-1554224154-26032ffc0d43?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Taxation" class="course-image">
+                <div class="course-content">
+                    <h3 class="course-title"><i class="fas fa-file-invoice-dollar"></i> Taxation / GST</h3>
+                    <a href="#" class="read-more-btn">Read More</a>
+                </div>
+            </div>
+
+            <!-- Box 3: Spoken English -->
+            <div class="course-card">
+                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Spoken English" class="course-image">
+                <div class="course-content">
+                    <h3 class="course-title"><i class="fas fa-comments"></i> Spoken English</h3>
+                    <a href="#" class="read-more-btn">Read More</a>
+                </div>
+            </div>
+
+            <!-- Box 4: MS Excel -->
+            <div class="course-card">
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="MS Excel" class="course-image">
+                <div class="course-content">
+                    <h3 class="course-title"><i class="fas fa-table"></i> MS Excel</h3>
+                    <a href="#" class="read-more-btn">Read More</a>
+                </div>
+            </div>
+
+            <!-- Box 5: Web Design -->
+            <div class="course-card">
+                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Web Design" class="course-image">
+                <div class="course-content">
+                    <h3 class="course-title"><i class="fas fa-paint-brush"></i> Web Design</h3>
+                    <a href="#" class="read-more-btn">Read More</a>
+                </div>
+            </div>
+
+            <!-- Box 6: Web Development -->
+            <div class="course-card">
+                <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Web Development" class="course-image">
+                <div class="course-content">
+                    <h3 class="course-title"><i class="fas fa-code"></i> Web Development</h3>
+                    <a href="#" class="read-more-btn">Read More</a>
+                </div>
+            </div>
+
+            <!-- Box 7: Graphics Designing -->
+            <div class="course-card">
+                <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Graphics Designing" class="course-image">
+                <div class="course-content">
+                    <h3 class="course-title"><i class="fas fa-palette"></i> Graphics Designing</h3>
+                    <a href="#" class="read-more-btn">Read More</a>
+                </div>
+            </div>
+
+            <!-- Box 8: App Development -->
+            <div class="course-card">
+                <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="App Development" class="course-image">
+                <div class="course-content">
+                    <h3 class="course-title"><i class="fas fa-mobile-alt"></i> App Development</h3>
+                    <a href="#" class="read-more-btn">Read More</a>
+                </div>
+            </div>
+
+            <!-- Box 9: Digital Marketing -->
+            <div class="course-card">
+                <img src="https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Digital Marketing" class="course-image">
+                <div class="course-content">
+                    <h3 class="course-title"><i class="fas fa-bullhorn"></i> Digital Marketing</h3>
+                    <a href="#" class="read-more-btn">Read More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Developing Skills Section -->
+    <section class="skills-section">
+        <div class="skills-content">
+            <h2 class="skills-heading">Developing Your Skills</h2>
+            <p class="skills-text">
+                Start by identifying your goals and creating a plan, then focus on developing your skills, networking effectively, and maintaining a positive attitude. At ICON COMPUTECH, we provide comprehensive training in Accounts, Taxation, GST, and modern IT skills to help you achieve your career objectives and secure a bright future in the competitive job market.
+            </p>
+        </div>
+    </section>
+
+    <!-- Student Enquiry Section -->
+    <section class="enquiry-section" id="contact">
+        <div class="enquiry-container">
+            <div>
+                <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Enquiry" class="enquiry-image">
+            </div>
+            <div class="enquiry-form-wrapper">
+                <h2 class="enquiry-heading"><i class="fas fa-clipboard-list"></i> Enquiry</h2>
+                <form id="enquiryForm">
+                    <div class="form-group">
+                        <label><span class="required">*</span> Student's Name</label>
+                        <input type="text" class="form-control" required placeholder="Enter student's full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label><span class="required">*</span> Father's/Husband's Name</label>
+                        <input type="text" class="form-control" required placeholder="Enter father's or husband's name">
+                    </div>
+
+                    <div class="form-group">
+                        <label><span class="required">*</span> Date Of Birth</label>
+                        <input type="date" class="form-control" required>
+                        <small style="color: #888; font-size: 12px;">e.g. March 17, 2026</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label><span class="required">*</span> Email</label>
+                        <input type="email" class="form-control" required placeholder="Enter email address">
+                    </div>
+
+                    <div class="form-group">
+                        <label><span class="required">*</span> Permanent Address</label>
+                        <textarea class="form-control" rows="3" required placeholder="Enter permanent address"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label><span class="required">*</span> Phone Number (with area code)</label>
+                        <input type="tel" class="form-control" required placeholder="e.g. 0141-1234567">
+                    </div>
+
+                    <div class="form-group">
+                        <label><span class="required">*</span> Mobile Number</label>
+                        <input type="tel" class="form-control" required placeholder="Enter mobile number">
+                    </div>
+
+                    <div class="form-group">
+                        <label><span class="required">*</span> Qualification</label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" name="qualification" id="qual10" value="10th">
+                                <label for="qual10">10th</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" name="qualification" id="qual12" value="10+2">
+                                <label for="qual12">10+2</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" name="qualification" id="qualUg" value="Undergraduate">
+                                <label for="qualUg">Undergraduate</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" name="qualification" id="qualGrad" value="Graduate">
+                                <label for="qualGrad">Graduate</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" name="qualification" id="qualPg" value="P.G.">
+                                <label for="qualPg">P.G.</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label><span class="required">*</span> Prefer Your Timings</label>
+                        <select class="form-control" required>
+                            <option value="">Select Timing</option>
+                            <option value="morning">Morning (8 AM - 12 PM)</option>
+                            <option value="afternoon">Afternoon (12 PM - 4 PM)</option>
+                            <option value="evening">Evening (4 PM - 8 PM)</option>
+                            <option value="weekend">Weekend Only</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label><span class="required">*</span> How Did You Know About Us? (Reference)</label>
+                        <select class="form-control" required>
+                            <option value="">Select Reference</option>
+                            <option value="friend">Friend/Family</option>
+                            <option value="social">Social Media</option>
+                            <option value="google">Google Search</option>
+                            <option value="newspaper">Newspaper</option>
+                            <option value="banner">Banner/Hoarding</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" style="display: flex; gap: 10px; align-items: center;">
+                        <input type="checkbox" id="admission" style="width: 18px; height: 18px;">
+                        <label for="admission" style="margin: 0; font-weight: 400;">Admission Enquiry</label>
+                    </div>
+
+                    <div class="form-group" style="display: flex; gap: 10px; align-items: center;">
+                        <input type="checkbox" id="online" style="width: 18px; height: 18px;">
+                        <label for="online" style="margin: 0; font-weight: 400;">Apply Online</label>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> Submit
+                    </button>
+
+                    <p class="compulsory-note">Fields with (*) are compulsory.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-left">
+                <div class="placement-badge">
+                    <i class="fas fa-briefcase"></i>
+                    <span>100%<br>Job<br>Placement</span>
+                </div>
+            </div>
+
+            <div class="footer-center">
+                <h3 class="footer-title"><i class="fas fa-book-open"></i> Our Courses</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Accounts</a></li>
+                    <li><a href="#">Taxation / GST</a></li>
+                    <li><a href="#">Spoken English</a></li>
+                    <li><a href="#">MS Excel</a></li>
+                    <li><a href="#">Web Design</a></li>
+                    <li><a href="#">Web Development</a></li>
+                    <li><a href="#">Graphics Designing</a></li>
+                    <li><a href="#">App Development</a></li>
+                    <li><a href="#">Digital Marketing</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-right">
+                <h3 class="social-title"><i class="fas fa-share-alt"></i> Connect With Us</h3>
+                <div class="social-icons">
+                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+                </div>
+                <div style="margin-top: 30px; text-align: right;">
+                    <p style="color: #ccc; font-size: 14px;"><i class="fas fa-phone"></i> +91-XXXXXXXXXX</p>
+                    <p style="color: #ccc; font-size: 14px; margin-top: 5px;"><i class="fas fa-envelope"></i> info@iconcomputech.com</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p> ICON COMPUTECH . All Rights Reserved. | Designed with <i class="fas fa-heart" style="color: #e74c3c;"></i> for Students</p>
+        </div>
+    </footer>
+
+    <script>
+        // Slider Functionality
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const track = document.getElementById('sliderTrack');
+        const dotsContainer = document.getElementById('sliderDots');
+
+        // Create dots
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            if (i === 0) dot.classList.add('active');
+            dot.onclick = () => goToSlide(i);
+            dotsContainer.appendChild(dot);
+        }
+
+        function updateSlider() {
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            document.querySelectorAll('.dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        function moveSlide(direction) {
+            currentSlide = (currentSlide + direction + totalSlides) % totalSlides;
+            updateSlider();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlider();
+        }
+
+        // Auto slide
+        setInterval(() => {
+            moveSlide(1);
+        }, 5000);
+
+        // Form Submission
+        document.getElementById('enquiryForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your enquiry! We will contact you soon.');
+            this.reset();
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
